@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Odev3_EzgiAtar.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Odev3_EzgiAtar.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Title="Odev3_EzgiAtar">
+
+    <TabBar>
+        <ShellContent Title="Giriş" Icon="home.png" ContentTemplate="{DataTemplate views:HomePage}" />
+        <ShellContent Title="Kurlar" Icon="currency.png" ContentTemplate="{DataTemplate views:CurrencyPage}" />
+        <ShellContent Title="Haberler" Icon="news.png" ContentTemplate="{DataTemplate views:NewsPage}" />
+        <ShellContent Title="Hava" Icon="weather.png" ContentTemplate="{DataTemplate views:WeatherPage}" />
+        <ShellContent Title="Yapılacaklar" Icon="todo.png" ContentTemplate="{DataTemplate views:TodoPage}" />
+        <ShellContent Title="Ayarlar" Icon="settings.png" ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </TabBar>
+
+</Shell>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Odev3_EzgiAtar.ViewModels"
+             x:Class="Odev3_EzgiAtar.Views.SettingsPage"
+             Title="Ayarlar"
+             BackgroundColor="{StaticResource PageBackgroundLight}">
+
+    <ContentPage.BindingContext>
+        <vm:SettingsViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Label Text="Uygulama Ayarları" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   TextColor="{StaticResource PrimaryColor}"
+                   Margin="0,0,0,10"/>
+
+            <Label Text="GÖRÜNÜM" FontSize="12" TextColor="Gray" FontAttributes="Bold" Margin="10,0"/>
+            <Border Style="{StaticResource CardStyle}">
+                <Grid ColumnDefinitions="*, Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                        <Label Text="Koyu Tema (Dark Mode)" FontSize="16" FontAttributes="Bold"/>
+                        <Label Text="Göz yormayan karanlık mod" FontSize="12" TextColor="Gray"/>
+                    </VerticalStackLayout>
+
+                    <Switch Grid.Column="1" 
+                            IsToggled="{Binding IsDarkTheme}" 
+                            OnColor="{StaticResource PrimaryColor}"
+                            ThumbColor="White"/>
+                </Grid>
+            </Border>
+
+            <Label Text="HAKKINDA" FontSize="12" TextColor="Gray" FontAttributes="Bold" Margin="10,10,10,0"/>
+            <Border Style="{StaticResource CardStyle}">
+                <VerticalStackLayout Spacing="15">
+
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Grid.Column="0" Text="Versiyon" FontSize="16"/>
+                        <Label Grid.Column="1" Text="1.0.0 (Beta)" TextColor="Gray"/>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#E0E0E0, Dark=#333}"/>
+
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Grid.Column="0" Text="Geliştirici" FontSize="16"/>
+                        <Label Grid.Column="1" Text="Ezgi Atar" TextColor="{StaticResource PrimaryColor}" FontAttributes="Bold"/>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#E0E0E0, Dark=#333}"/>
+
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenUrlCommand}" CommandParameter="https://github.com/Ezgiatar"/>
+                        </Grid.GestureRecognizers>
+                        <Label Grid.Column="0" Text="GitHub Profili" FontSize="16"/>
+                        <Label Grid.Column="1" Text="Görüntüle >" TextColor="Gray"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="HESAP" FontSize="12" TextColor="Gray" FontAttributes="Bold" Margin="10,10,10,0"/>
+
+            <Button Text="Oturumu Kapat" 
+                    Command="{Binding LogoutCommand}"
+                    BackgroundColor="#FFEBEE" 
+                    TextColor="#D32F2F"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    Margin="0,5,0,20"
+                    BorderWidth="1"
+                    BorderColor="#FFCDD2"/>
+
+            <Label Text="Ödev-3 © 2025 Tüm Hakları Saklıdır" 
+                   HorizontalOptions="Center" 
+                   FontSize="10" 
+                   TextColor="Gray"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

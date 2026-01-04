@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Odev3_EzgiAtar.ViewModels"
+             xmlns:models="clr-namespace:Odev3_EzgiAtar.Models"
+             x:Class="Odev3_EzgiAtar.Views.TodoPage"
+             Title="Yapılacaklar"
+             BackgroundColor="#F0F0F0">
+
+    <ContentPage.BindingContext>
+        <vm:TodoViewModel />
+    </ContentPage.BindingContext>
+
+
+
+    <Grid RowDefinitions="*, Auto">
+        <RefreshView Grid.Row="0" Command="{Binding RefreshCommand}" IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Todos}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:TodoItem">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Sil" 
+                                               BackgroundColor="Red" 
+                                               Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TodoViewModel}}, Path=DeleteCommand}" 
+                                               CommandParameter="{Binding .}"/>
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <Grid ColumnDefinitions="Auto, *, Auto, Auto">
+
+                                    <CheckBox Grid.Column="0" IsChecked="{Binding IsDone}" Color="#6200EE" Scale="1.2"/>
+
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Padding="10,0">
+                                        <Label Text="{Binding Title}" 
+                   FontAttributes="Bold" 
+                   FontSize="16" 
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                   TextDecorations="{Binding IsDone, Converter={StaticResource BoolToStrikethroughConverter}}"/>
+                                        <Label Text="{Binding DateString}" 
+                   FontSize="11" 
+                   TextColor="#03DAC6" 
+                   FontAttributes="Italic"/>
+                                    </VerticalStackLayout>
+
+                                    <ImageButton Grid.Column="2" 
+                     Source="edit_icon.png" 
+                     Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TodoViewModel}}, Path=EditCommand}" 
+                     CommandParameter="{Binding .}"
+                     BackgroundColor="Transparent"
+                     HeightRequest="30" WidthRequest="30"
+                     Margin="0,0,10,0"/>
+
+                                    <Button Grid.Column="3"
+                Text="✕"
+                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TodoViewModel}}, Path=DeleteCommand}" 
+                CommandParameter="{Binding .}"
+                BackgroundColor="#FF5252"
+                TextColor="White"
+                FontSize="14"
+                HeightRequest="35"
+                WidthRequest="35"
+                CornerRadius="18"/>
+                                </Grid>
+                            </Border>
+
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <Button Grid.Row="0" 
+                Text="+" 
+                Command="{Binding AddCommand}"
+                BackgroundColor="#512BD4" 
+                TextColor="White"
+                FontSize="30"
+                CornerRadius="30"
+                HeightRequest="60"
+                WidthRequest="60"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="20"/>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Odev3_EzgiAtar.ViewModels"
+             x:Class="Odev3_EzgiAtar.Views.RegisterPage"
+             Title="Kayıt Ol"
+             NavigationPage.HasNavigationBar="False">
+    <ContentPage.BindingContext>
+        <vm:RegisterViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid>
+        <BoxView>
+            <BoxView.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#B00020" Offset="0.1"/>
+                    <GradientStop Color="#6200EE" Offset="0.9"/>
+                </LinearGradientBrush>
+            </BoxView.Background>
+        </BoxView>
+
+        <Border StrokeShape="RoundRectangle 25"
+                StrokeThickness="0"
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#2C2C2C}"
+                Margin="30,50"
+                Padding="25"
+                VerticalOptions="Center">
+
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,10" Radius="30" Opacity="0.3"/>
+            </Border.Shadow>
+
+            <ScrollView>
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="KAYIT OL"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#B00020, Dark=White}"
+                           HorizontalOptions="Center"
+                           Margin="0,0,0,10"/>
+
+                    <Label Text="Hemen hesabını oluştur ve aramıza katıl."
+                           FontSize="14"
+                           TextColor="Gray"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"
+                           Margin="0,-10,0,20"/>
+
+                    <Border Stroke="#E0E0E0" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="10,0" HeightRequest="50">
+                        <Entry Placeholder="Kullanıcı Adı" 
+                               Text="{Binding Username}" 
+                               TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                               PlaceholderColor="Gray"/>
+                    </Border>
+
+                    <Border Stroke="#E0E0E0" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="10,0" HeightRequest="50">
+                        <Entry Placeholder="E-Posta Adresi" 
+                               Text="{Binding Email}" 
+                               Keyboard="Email"
+                               TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                               PlaceholderColor="Gray"/>
+                    </Border>
+
+                    <Border Stroke="#E0E0E0" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="10,0" HeightRequest="50">
+                        <Entry Placeholder="Şifre Oluştur" 
+                               IsPassword="True" 
+                               Text="{Binding Password}" 
+                               TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                               PlaceholderColor="Gray"/>
+                    </Border>
+
+                    <Button Text="HESAP OLUŞTUR"
+                            Command="{Binding RegisterCommand}"
+                            BackgroundColor="#B00020"
+                            TextColor="White"
+                            CornerRadius="25"
+                            FontAttributes="Bold"
+                            HeightRequest="50"
+                            Margin="0,15,0,0">
+                        <Button.Shadow>
+                            <Shadow Brush="#B00020" Offset="0,5" Radius="10" Opacity="0.4"/>
+                        </Button.Shadow>
+                    </Button>
+
+                    <Label Text="Zaten hesabın var mı? Giriş Yap"
+                           TextColor="Gray"
+                           FontSize="14"
+                           HorizontalOptions="Center"
+                           TextDecorations="Underline"
+                           Margin="0,10,0,0">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding BackToLoginCommand}"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" Color="#B00020" HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Border>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Odev3_EzgiAtar.ViewModels"
+             x:Class="Odev3_EzgiAtar.Views.CurrencyPage"
+             Title="Piyasalar"  
+             BackgroundColor="{StaticResource PageBackgroundLight}">
+
+    <ContentPage.BindingContext>
+        <vm:CurrencyViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,*">
+        <Label Grid.Row="0" Text="Canlı Döviz Kurları" 
+               Padding="20,15,0,5" 
+               FontSize="20" 
+               FontAttributes="Bold" 
+               TextColor="{StaticResource PrimaryColor}"/>
+
+        <RefreshView Grid.Row="1" Command="{Binding RefreshCommand}" IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Currencies}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardStyle}">
+                            <Grid ColumnDefinitions="*, Auto, Auto" RowDefinitions="Auto, Auto">
+
+                                <VerticalStackLayout Grid.Column="0" Grid.RowSpan="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16"/>
+                                    <Label Text="Güncel Piyasa" FontSize="12" TextColor="Gray"/>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="1" Grid.RowSpan="2" VerticalOptions="Center" HorizontalOptions="End" Margin="0,0,15,0">
+                                    <Label Text="{Binding Buying, StringFormat='Alış: {0}'}" FontSize="13" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                                    <Label Text="{Binding Selling, StringFormat='Satış: {0}'}" FontSize="13" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                                </VerticalStackLayout>
+
+                                <Border Grid.Column="2" Grid.RowSpan="2" 
+                                        BackgroundColor="{Binding DirectionColor}" 
+                                        StrokeShape="RoundRectangle 10" 
+                                        Padding="10,5"
+                                        VerticalOptions="Center">
+                                    <HorizontalStackLayout Spacing="5">
+                                        <Label Text="{Binding DirectionIcon}" TextColor="White" FontAttributes="Bold"/>
+                                        <Label Text="{Binding Change}" TextColor="White" FontAttributes="Bold"/>
+                                    </HorizontalStackLayout>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>
